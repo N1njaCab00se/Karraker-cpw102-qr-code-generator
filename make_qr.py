@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import qrcode
+
 
 def get_input(prompt):
     """Repeat the supplied prompt until input is not empty or whitespace-only.
@@ -7,7 +9,10 @@ def get_input(prompt):
     Return a string with surrounding whitespace removed, preserving spaces
     and punctuation within the response.
     """
-    pass
+    while True:
+        response = input(prompt).strip()
+        if response:
+            return response
 
 
 def png_filename(filename):
@@ -16,7 +21,10 @@ def png_filename(filename):
     Keep an existing .png extension in any letter case: lab becomes lab.png,
     but lab.PNG stays lab.PNG. Do not prompt for input.
     """
-    pass
+    filename = str(filename)
+    if filename.lower().endswith(".png"):
+        return filename
+    return filename + ".png"
 
 
 def save_qr(content, filename):
@@ -30,8 +38,8 @@ def save_qr(content, filename):
     output_folder.mkdir(exist_ok=True)
     output_path = output_folder / filename
 
-    # TODO: Create the QR code and save it to output_path.
-    pass
+    image = qrcode.make(content)
+    image.save(output_path)
 
 
 def main() -> None:
@@ -41,7 +49,10 @@ def main() -> None:
     After saving, print "Saved " followed by the final filename.
     Return nothing (None).
     """
-    pass
+    content = get_input("Enter a URL or message: ")
+    filename = png_filename(get_input("Enter an output filename: "))
+    save_qr(content, filename)
+    print("Saved " + filename)
 
 
 if __name__ == "__main__":
